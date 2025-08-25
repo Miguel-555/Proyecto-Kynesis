@@ -1,0 +1,234 @@
+<section class="modulos-container">
+  <button class="modulo-btn" onclick="mostrarVistaFicha('sin-ficha')">📋 Pacientes sin Ficha</button>
+  <button class="modulo-btn" onclick="mostrarVistaFicha('buscar-ficha')">🔍 Buscar Ficha Médica</button>
+</section>
+
+<section id="vista-sin-ficha" class="modulo">
+  <h2>Pacientes sin Ficha Médica</h2>
+  <table class="tabla-pacientes">
+    <thead>
+      <tr>
+        <th>Documento</th>
+        <th>Nombre</th>
+        <th>Teléfono</th>
+        <th>Sexo</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-sin-ficha">
+      <!-- Pacientes se cargan por JS -->
+    </tbody>
+  </table>
+</section>
+
+<section id="vista-buscar-ficha" class="modulo" style="display: none;">
+  <h2>Buscar Ficha Médica</h2>
+  
+  <!--Esqueleto filtro y exportar-->
+  <div style="margin-top: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; align-items: center;">
+    <button id="btn-toggle-filtros-ficha" onclick="toggleFiltrosFicha()">🔽 Mostrar/Ocultar Filtros</button>
+    <div>
+      <button class="export-btn excel" onclick="exportarFichasMedicasExcel()">📊 Exportar Excel</button>
+      <button class="export-btn pdf" onclick="exportarFichasMedicasPDF()">📄 Exportar PDF</button>
+    </div>
+  </div>
+
+  <!-- Bloque de filtros ocultable -->
+  <div id="bloque-filtros-ficha" class="">
+    <div>
+      <label for="filtro-sexo-ficha">Sexo:</label><br />
+      <select id="filtro-sexo-ficha">
+        <option value="todos" selected>Todos</option>
+        <option value="masculino">Masculino</option>
+        <option value="femenino">Femenino</option>
+        <option value="otro">Otro</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Edad entre:</label><br />
+      <input type="number" id="edad-min-ficha" placeholder="mín." />
+      -
+      <input type="number" id="edad-max-ficha" placeholder="máx." />
+    </div>
+
+    <div>
+      <label for="filtro-fecha-desde-ficha">Desde Fecha Creación:</label><br />
+      <input type="date" id="filtro-fecha-desde-ficha" />
+    </div>
+    <div>
+      <label for="filtro-fecha-hasta-ficha">Hasta Fecha Creación:</label><br />
+      <input type="date" id="filtro-fecha-hasta-ficha" />
+    </div>
+
+    <div>
+      <label for="filtro-turno-ficha">Turno:</label><br />
+      <select id="filtro-turno-ficha">
+        <option value="todos" selected>Todos</option>
+        <option value="Mañana">🌅 Mañana</option>
+        <option value="Tarde">🌇 Tarde</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="filtro-barrio-ficha">Barrio:</label><br />
+      <input type="text" id="filtro-barrio-ficha" placeholder="Ej: Centro" />
+    </div>
+
+    <div>
+      <button onclick="mostrarFichas()" style="margin-top: 5px;">Filtrar</button>
+      <button onclick="limpiarFiltrosFicha()" style="margin-top: 5px;">Limpiar</button>
+    </div>
+  </div>
+
+  <!-- 🔍 Buscador de fichas -->
+  <div style="margin-top: 10px; display: flex; justify-content: flex-end;">
+    <input type="text" id="buscador-ficha" oninput="filtrarFichasMedicas()" class="buscador"
+      placeholder="🔍 Buscar Fichas Médicas por N° de Documento o Nombre..."
+      style="max-width: 600px; width: 100%;"
+    />
+  </div>
+
+  <table id="tabla-fichas" class="tabla-pacientes">
+    <thead>
+      <tr>
+        <th>Documento</th>
+        <th>Nombre</th>
+        <th>Acción</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-con-ficha">
+      <!-- Se cargarán aquí las fichas médicas -->
+    </tbody>
+  </table>
+</section>
+
+<!-- Modal de formulario de Ficha Médica -->
+<div class="modal oculto ficha-modal" id="formularioFicha">
+  <div class="modal-contenido">
+    <h2>Ficha Médica</h2>
+    <form id="form-ficha" data-idFicha="">
+
+      <input type="hidden" id="ficha-documento" name="documento" />
+
+      <h3>Dx Médico</h3>
+      <textarea id="dx-medico" name="dx_medico"></textarea>
+
+      <h3>Dx Kinésico</h3>
+      <textarea id="dx-kinesico" name="dx_kinesico"></textarea>
+
+      <h3>Estado Actual del Paciente (EAP)</h3>
+      <label>Antecedentes:</label>
+      <textarea id="antecedentes" name="antecedentes"></textarea>
+
+      <label>Estudios Complementarios:</label>
+      <textarea id="estudios" name="estudios"></textarea>
+
+      <label>Datos Hemodinámicos:</label>
+      <div class="datos-hemodinamicos">
+        <input placeholder="F.C" id="fc" name="fc">
+        <input placeholder="F.R" id="fr" name="fr">
+        <input placeholder="P.A" id="pa" name="pa">
+        <input placeholder="SPO2" id="spo2" name="spo2">
+        <input placeholder="Tº" id="temp" name="temp">
+      </div>
+
+      <h3>Antecedentes Patológicos Personales (APP)</h3>
+      <input placeholder="Congénitos" id="app-congenitos" name="app_congenitos">
+      <input placeholder="Cardiovasculares" id="app-cardio" name="app_cardio">
+      <input placeholder="Respiratorios" id="app-respiratorio" name="app_respiratorio">
+      <input placeholder="Quirúrgicos" id="app-quirurgico" name="app_quirurgico">
+      <input placeholder="Neurológicos" id="app-neuro" name="app_neuro">
+      <input placeholder="Otros" id="app-otros" name="app_otros">
+
+      <h3>Aparato Osteomioarticular</h3>
+      <input placeholder="Dolor" id="dolor" name="dolor">
+      <input placeholder="Contracturas y Acortamientos" id="contracturas" name="contracturas">
+      <input placeholder="Posiciones Viciosas" id="posiciones" name="posiciones">
+      <input placeholder="Tono y Trofismo" id="tono" name="tono">
+      <input placeholder="Movilidad Articular" id="movilidad" name="movilidad">
+      <input placeholder="Fuerza Muscular" id="fuerza" name="fuerza">
+      <input placeholder="Marcha" id="marcha" name="marcha">
+      <input placeholder="A.V.D" id="avd" name="avd">
+      <input placeholder="Pruebas Funcionales" id="pruebas" name="pruebas">
+
+      <h3>Tratamiento Kinésico</h3>
+      <label>Objetivos:</label>
+      <textarea id="objetivos" name="objetivos"></textarea>
+
+      <label>Plan de Tratamiento:</label>
+      <textarea id="plan" name="plan"></textarea>
+
+      <div class="form-buttons">
+        <button id="boton-guardar-ficha" type="submit">Guardar Ficha</button>
+        <button type="button" onclick="cerrarFormularioFicha()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<section id="vista-detalle-ficha" class="modulo" style="display: none;">
+  <div class="ficha-documento">
+    <button onclick="volverAListado()" style="margin-bottom: 1rem;">← Volver a Pacientes</button>
+    <h2>📄 Ficha Médica del Paciente</h2>
+    <p><strong>Fecha de Ingreso del Paciente:</strong> <span id="detalle-fecha-ingreso"></span></p>
+    <p><strong>Nombre:</strong> <span id="detalle-nombre"></span></p>
+    <p><strong>Sexo:</strong> <span id="detalle-sexo"></span></p>
+    <p><strong>Fecha de Nacimiento:</strong> <span id="detalle-fecha-nac"></span></p>
+    <p><strong>Edad:</strong> <span id="detalle-edad"></span></p>
+    <p><strong>Documento:</strong> <span id="detalle-documento"></span></p>
+    <p><strong>Dirección:</strong> <span id="detalle-direccion"></span></p>
+    <p><strong>Teléfono:</strong> <span id="detalle-telefono"></span></p>
+    <p><strong>Ficha Creada por:</strong> <span id="detalle-creado-por"></span></p>
+    <p><strong>Ficha Creada el:</strong> <span id="detalle-fecha-creacion"></span></p>
+    <p id="detalle-actualizado-por-container"><strong>Ficha Actualizada por:</strong> <span id="detalle-actualizado-por"></span></p>
+    <p id="detalle-fecha-actualizacion-container"><strong>Ficha Actualizada el:</strong> <span id="detalle-fecha-actualizacion"></span></p>
+
+    <h3>Dx Médico</h3>
+    <p id="detalle-dx-medico"></p>
+
+    <h3>Dx Kinésico</h3>
+    <p id="detalle-dx-kinesico"></p>
+
+    <h3>Estado Actual del Paciente (EAP)</h3>
+    <p><strong>Antecedentes:</strong> <span id="detalle-antecedentes"></span></p>
+    <p><strong>Estudios Complementarios:</strong> <span id="detalle-estudios"></span></p>
+    <p><strong>Datos Hemodinámicos:</strong></p>
+    <ul>
+      <li>F.C: <span id="detalle-fc"></span></li>
+      <li>F.R: <span id="detalle-fr"></span></li>
+      <li>P.A: <span id="detalle-pa"></span></li>
+      <li>SPO2: <span id="detalle-spo2"></span></li>
+      <li>Tº: <span id="detalle-temp"></span></li>
+    </ul>
+
+    <h3>Antecedentes Patológicos Personales (APP)</h3>
+    <ul>
+      <li>Congénitos: <span id="detalle-app-congenitos"></span></li>
+      <li>Cardiovasculares: <span id="detalle-app-cardio"></span></li>
+      <li>Respiratorios: <span id="detalle-app-respiratorio"></span></li>
+      <li>Quirúrgicos: <span id="detalle-app-quirurgico"></span></li>
+      <li>Neurológicos: <span id="detalle-app-neuro"></span></li>
+      <li>Otros: <span id="detalle-app-otros"></span></li>
+    </ul>
+
+    <h3>Aparato Osteomioarticular</h3>
+    <ul>
+      <li>Dolor: <span id="detalle-dolor"></span></li>
+      <li>Contracturas y Acortamientos: <span id="detalle-contracturas"></span></li>
+      <li>Posiciones Viciosas: <span id="detalle-posiciones"></span></li>
+      <li>Tono y Trofismo: <span id="detalle-tono"></span></li>
+      <li>Movilidad Articular: <span id="detalle-movilidad"></span></li>
+      <li>Fuerza Muscular: <span id="detalle-fuerza"></span></li>
+      <li>Marcha: <span id="detalle-marcha"></span></li>
+      <li>A.V.D: <span id="detalle-avd"></span></li>
+      <li>Pruebas Funcionales: <span id="detalle-pruebas"></span></li>
+    </ul>
+
+    <h3>Tratamiento Kinésico</h3>
+    <p><strong>Objetivos:</strong></p>
+    <p id="detalle-objetivos"></p>
+    <p><strong>Plan de Tratamiento:</strong></p>
+    <p id="detalle-plan"></p>
+  </div>
+</section>

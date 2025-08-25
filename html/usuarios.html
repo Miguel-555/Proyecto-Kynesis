@@ -1,0 +1,101 @@
+<div class="usuarios-container">
+  <h2>👥 Gestión de Usuarios</h2>
+
+  <div class="usuarios-controles">
+    <input type="text" id="buscadorUsuario" placeholder="🔍 Buscar por código o nombre..." oninput="filtrarUsuarios()">
+    <button onclick="mostrarFormularioUsuario()">➕ Nuevo Usuario</button>
+  </div>
+
+  <div id="formularioUsuario" style="display: none;">
+    <h3 id="titulo-formulario">➕ Registrar Usuario</h3>
+    <form onsubmit="guardarUsuario(event)">
+      <input type="hidden" id="contrasenaActualOculta" name="contrasenaActualOculta" />
+      
+      <label for="nombreUsuario">Nombre:</label>
+      <input type="text" id="nombreUsuario" required />
+      
+      <label>Código:
+        <input type="text" id="codigoUsuario" required>
+      </label>
+      
+      <div id="campoContrasenaNuevo">
+        <label for="contrasenaUsuario">Contraseña:</label>
+        <div class="campo-password-editable">
+          <input type="password" id="contrasenaUsuario" required />
+          <button type="button" id="togglePasswordNuevo" class="toggle-password-btn">
+            <i class="fa fa-eye"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div id="seccionCambioContrasena" style="display: none;">
+        <label for="contrasenaActual">Contraseña actual:</label>
+        <div class="campo-password-editable">
+          <input type="password" id="contrasenaActual" placeholder="Ingresa tu contraseña actual" />
+          <button type="button" id="togglePasswordActual" class="toggle-password-btn">
+            <i class="fa fa-eye"></i>
+          </button>
+        </div>
+
+        <label for="nuevaContrasena">Nueva contraseña:</label>
+        <div class="campo-password-editable">
+          <input type="password" id="nuevaContrasena" placeholder="Nueva contraseña" />
+          <button type="button" id="togglePasswordNueva" class="toggle-password-btn">
+            <i class="fa fa-eye"></i>
+          </button>
+        </div>
+
+        <label for="confirmarNuevaContrasena">Confirmar nueva contraseña:</label>
+        <div class="campo-password-editable">
+          <input type="password" id="confirmarNuevaContrasena" placeholder="Confirmar nueva contraseña" />
+          <button type="button" id="togglePasswordConfirmar" class="toggle-password-btn">
+            <i class="fa fa-eye"></i>
+          </button>
+        </div>
+      </div>
+      
+      <label>Turno:
+        <select id="turnoUsuario" required>
+          <option value="">-- Seleccionar --</option>
+          <option value="mañana">Mañana 🌅</option>
+          <option value="tarde">Tarde 🌇</option>
+        </select>
+      </label>
+      
+      <label>Estado:
+        <select id="estadoUsuario">
+          <option value="activo">🟢 Activo</option>
+          <option value="inactivo">🛑 Inactivo</option>
+        </select>
+      </label>
+
+      <label>Rol:
+        <select id="rolUsuario" required>
+          <option value="usuario">Usuario</option>
+          <option value="admin">Administrador</option>
+        </select>
+      </label>
+      
+      <div class="acciones">
+        <button type="submit" id="btnGuardarUsuario">💾 Guardar</button>
+        <button type="button" onclick="cancelarFormulario()">❌ Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <table class="tabla-usuarios" id="tablaUsuarios">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Código</th>
+        <th>Turno</th>
+        <th>Estado</th>
+        <th>Rol</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Usuarios se cargarán aquí -->
+    </tbody>
+  </table>
+</div>

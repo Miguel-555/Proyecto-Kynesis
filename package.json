@@ -1,0 +1,27 @@
+{
+  "name": "kynesys",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . Kynesis --platform=win32 --arch=x64 --overwrite --icon=Img/Icono_Kynesis.ico"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "electron-packager": "^17.1.2",
+    "electron-rebuild": "^3.2.9",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^4.1.7"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.7",
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^11.10.0",
+    "xlsx": "^0.18.5"
+  }
+}

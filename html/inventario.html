@@ -1,0 +1,165 @@
+<section class="inventario">
+  <h1>Gestión de Inventario</h1>
+  <div class="acciones">
+    <button onclick="abrirFormulario()">➕ Agregar Insumo</button>
+    <button onclick="abrirMovimiento()">📥➖ Registrar Movimiento</button>
+    <input type="text" id="busqueda" placeholder="🔍 Buscar insumo..." onkeyup="filtrarInsumos()">
+  </div>
+
+  <!-- Botón para mostrar/ocultar filtros -->
+  <div style="margin-top: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; align-items: center;">
+    <button id="btn-toggle-filtros-insumos" onclick="toggleFiltrosInsumos()">🔽 Mostrar/Ocultar Filtros</button>
+    
+    <!-- Opcional: botones de exportación -->
+    <div>
+      <button id="btn-exportar-excel" class="export-btn excel">📊 Exportar Excel</button>
+ <!-- <button class="export-btn pdf">📄 Exportar PDF</button> -->
+    </div>
+  </div>
+
+  <!-- Bloque de filtros para Insumos -->
+  <div id="bloque-filtros-insumos" class="">
+    <div>
+      <label for="filtro-categoria">Categoría:</label><br />
+      <select id="filtro-categoria">
+        <option value="todos" selected>Todos</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="filtro-stock">Stock Disponible:</label><br />
+      <select id="filtro-stock">
+        <option value="todos" selected>Todos</option>
+        <option value="conStock">Con Stock</option>
+        <option value="sinStock">Sin Stock</option>
+        <option value="bajoStock">Stock bajo</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="filtro-turno">Turno:</label><br />
+      <select id="filtro-turno-insumos">
+        <option value="todos" selected>Todos</option>
+        <option value="mañana">🌅 Mañana</option>
+        <option value="tarde">🌇 Tarde</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="filtro-unidad">Unidad:</label><br />
+      <select id="filtro-unidad">
+        <option value="todos" selected>Todos</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="filtro-ubicacion">Ubicación:</label><br />
+      <input type="text" id="filtro-ubicacion" placeholder="Ej: Sala 1" />
+    </div>
+
+    <div>
+      <button id ="btn-aplicar-filtros-insumos" onclick="filtrarInsumos()" style="margin-top: 5px;">Filtrar</button>
+      <button onclick="limpiarFiltrosInsumos()" style="margin-top: 5px;">Limpiar</button>
+    </div>
+  </div>
+
+  <!--Tabla del listado de los insumos-->
+  <table id="tablaInsumos">
+    <thead>
+      <tr>
+        <th>Agregado por</th>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th>Stock</th>
+        <th>Ubicación</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Insumos se agregan aquí -->
+    </tbody>
+  </table>
+
+  <!-- Modal para nuevo insumo -->
+  <div class="modal oculto" id="formularioModal">
+    <div class="modal-contenido">
+      <h2>➕ Nuevo Insumo</h2>
+      <form id="formularioInsumo">
+        <label>Nombre:<input name="nombre" type="text" required></label>
+        <label>Categoría:<input name="categoria" type="text" required></label>
+        <label>Stock:<input name="stock" type="number" min="0" required></label>
+        <label>Stock mínimo:<input name="stockMin" type="number" min="0" required></label>
+        <label>Unidad de Medida:<input name="unidad" type="text" placeholder="Ejemplos: Unidades, ml, g, caja, etc.." required></label>
+        <label>Ubicación:<input name="ubicacion" type="text" required></label>
+        <div class="botones">
+          <button type="submit">✅ Guardar</button>
+          <button type="button" onclick="cerrarFormulario()">❌ Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para movimientos -->
+  <div class="modal oculto" id="movimientoModal">
+    <div class="modal-contenido">
+      <h2>📥➖ Movimiento de Stock</h2>
+      <form id="formularioMovimiento">
+        <label>Nombre del insumo:
+          <select name="nombre" id="selectNombreInsumo" required>
+            <option value="">-- Seleccionar --</option>
+            <!-- Las opciones se llenan dinámicamente -->
+          </select>
+        </label>
+        <label>Tipo de movimiento:
+          <select name="tipo" required>
+            <option value="entrada">➕ Entrada</option>
+            <option value="salida">➖ Salida</option>
+          </select>
+        </label>
+        <label>Cantidad:
+          <input name="cantidad" type="number" min="1" required>
+        </label>
+        <label>Comentario (opcional):
+          <input name="comentario" type="text">
+        </label>
+        <div class="botones">
+          <button type="submit">✅ Aplicar</button>
+          <button type="button" onclick="cerrarMovimiento()">❌ Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de historial -->
+  <div class="modal oculto" id="historialModal">
+    <div class="modal-contenido modal-grande">
+      <h2>📄 Historial de movimientos</h2>
+      <div id="contenedorHistorial"></div>
+      <div class="botones">
+        <button type="button" onclick="cerrarHistorial()">❌ Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para editar insumo -->
+  <div class="modal oculto" id="editarModal">
+    <div class="modal-contenido">
+      <h2>✏️ Editar Insumo</h2>
+      <form id="formularioEditarInsumo">
+        <input type="hidden" name="id">
+        <label>Nombre:<input name="nombre" type="text" required></label>
+        <label>Categoría:<input name="categoria" type="text" required></label>
+        <label>Stock actual:
+          <input name="stock" type="number" readonly style="background-color: #f0f0f0;">
+        </label>
+        <label>Stock mínimo:<input name="stockMin" type="number" min="0" required></label>
+        <label>Unidad de Medida:<input name="unidad" type="text" required></label>
+        <label>Ubicación:<input name="ubicacion" type="text" required></label>
+        <div class="botones">
+          <button type="submit">💾 Guardar Cambios</button>
+          <button type="button" onclick="cerrarEditarModal()">❌ Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

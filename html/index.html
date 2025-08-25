@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <title>Dashboard | KYNESIS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/pacientes.css">
+    <link rel="stylesheet" href="../css/fichamedica.css">
+    <link rel="stylesheet" href="../CSS/inventario.css">
+    <link rel="stylesheet" href="../CSS/inicio.css">
+    <link rel="stylesheet" href="../css/configuracion.css">
+    <link rel="stylesheet" href="../css/usuarios.css">
+  </head>
+
+  <body class="layout">
+    <aside>
+      <h2>KYNESIS</h2>
+      <div id="info-usuario">
+        <span class="icono-persona">👤</span>
+        <span>Usuario:</span>
+        <span id="nombre-usuario">Miguel</span>
+      </div>
+      <nav>
+        <a href="#" onclick="cargarVista('inicio.html')">🏠 Inicio</a>
+        <a href="#" onclick="cargarVista('paciente.html')">👨‍⚕️ Pacientes</a>
+        <a href="#" onclick="cargarVista('fichamedica.html')">📝 Ficha Médica</a>
+        <a href="#" onclick="cargarVista('inventario.html')">📦 Inventario</a>
+        <a href="#" id="link-usuarios" onclick="cargarVista('usuarios.html')">👥 Usuarios</a>
+        <a href="#" onclick="cargarVista('configuracion.html')">❓ Ayuda</a>
+        <a href="#" onclick="cerrarSesion()">🚪 Cerrar Sesión</a>
+      </nav>
+    </aside>
+
+    <main id="contenido">
+      <!--Contenido dinámico cargado aqui-->
+    </main> 
+
+    <!-- 🟨 ALERTA flotante dentro del <body> -->
+    <div id="alerta-sistema" class="alerta-sistema oculto">
+      <span id="alerta-mensaje"></span>
+    </div>
+
+    <!-- 🧠 Scripts -->
+    <script src="../javascript/utilidades.js"></script>
+    <script src="../javascript/renderer.js"></script>
+    <script src="../javascript/sesion.js"></script>
+    <script src="../javascript/inicio.js"></script>
+    <!-- Librerías para exportar a PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+
+
+
+    <!-- 🟢 Cargar vista por defecto -->
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        cargarVista('inicio.html');
+      });
+    </script>
+  </body>
+</html>
